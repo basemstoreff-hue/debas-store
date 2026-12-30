@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111111">
+    <meta name="description" content="اطلب من متجر DEBAS للملابس بسهولة عبر واتساب.">
+    <title>DEBAS - طلب مباشر</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #f4f4f9;
+            color: #333;
+            padding: 15px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .brand-header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #000;
+            padding: 8px;
+        }
+
+        .store-logo {
+            display: block;
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+        }
+
+        .gallery {
+            position: relative;
+            background: #eee;
+        }
+
+        .main-img {
+            display: block;
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            transition: opacity 0.2s;
+        }
+
+        .thumbs {
+            display: flex;
+            gap: 8px;
+            padding: 10px;
+            overflow-x: auto;
+            background: #fafafa;
+            border-bottom: 1px solid #eee;
+        }
+
+        .thumb {
+            width: 65px;
+            height: 65px;
+            object-fit: cover;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            opacity: 0.7;
+            transition: 0.2s;
+            flex-shrink: 0;
+        }
+
+        .thumb.active {
+            border-color: #111;
+            opacity: 1;
+        }
+
+        .details {
+            padding: 20px;
+        }
+
+        .title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .price-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 24px;
+            color: #e63946;
+            font-weight: bold;
+        }
+
+        .old-price {
+            font-size: 16px;
+            color: #999;
+            text-decoration: line-through;
+        }
+
+        .desc {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .options-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .option-btn {
+            padding: 8px 16px;
+            border: 1.5px solid #ddd;
+            background: #fff;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .option-btn.active {
+            background: #111;
+            color: #fff;
+            border-color: #111;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: #111;
+        }
+
+        .btns-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-1 {
+            background: #111;
+        }
+
+        .btn-1:hover {
+            background: #333;
+        }
+
+        .btn-2 {
+            background: #25d366;
+        }
+
+        .btn-2:hover {
+            background: #1da851;
+        }
+
+        .note {
+            text-align: center;
+            font-size: 12px;
+            color: #777;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 400px) {
+            body {
+                padding: 8px;
+            }
+
+            .main-img {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <header class="brand-header">
+            <img src="store-logo.jpg.jpeg" alt="شعار متجر DEBAS" class="store-logo">
+        </header>
+
+        <section class="gallery" aria-label="معرض صور المنتج">
+            <img id="mainImage" src="" alt="صورة المنتج" class="main-img">
+            <div class="thumbs" id="thumbnails"></div>
+        </section>
+
+        <section class="details">
+            <h1 class="title" id="productTitle"></h1>
+            <div class="price-box">
+                <span class="price" id="productPrice"></span>
+                <span class="old-price" id="productOldPrice"></span>
+            </div>
+            <p class="desc" id="productDesc"></p>
+
+            <form id="orderForm">
+                <div class="form-group">
+                    <label>اختر المقاس:</label>
+                    <div class="options-row" id="sizesContainer"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>اختر اللون:</label>
+                    <div class="options-row" id="colorsContainer"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="name">الاسم بالكامل:</label>
+                    <input type="text" id="name" placeholder="اكتب اسمك هنا" autocomplete="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">رقم الموبايل (واتساب):</label>
+                    <input type="tel" id="phone" placeholder="01xxxxxxxxx" autocomplete="tel" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">العنوان والمحافظة بالتفصيل:</label>
+                    <textarea id="address" rows="2" placeholder="المحافظة - المركز - الشارع" autocomplete="street-address" required></textarea>
+                </div>
+
+                <div class="btns-container">
+                    <button type="button" class="btn btn-1" onclick="sendOrder('201108331538')">
+                        اطلب عبر واتساب (01108331538)
+                    </button>
+                    <button type="button" class="btn btn-2" onclick="sendOrder('201557221315')">
+                        اطلب عبر واتساب (01557221315)
+                    </button>
+                </div>
+                <p class="note">الدفع عند الاستلام بعد المعاينة - <span id="footerStore"></span></p>
+            </form>
+        </section>
+    </main>
+
+    <script>
+        const PRODUCT_CONFIG = {
+            storeName: "DEBAS",
+            title: "قميص لياقة تريند - خامة مستوردة",
+            price: "450 ج.م",
+            oldPrice: "600 ج.م",
+            description: "خامة قطن مريحة جداً، تصميم شيك يناسب الخروجات والمناسبات، متاح معاينة قبل الاستلام وشحن لجميع المحافظات.",
+            images: [
+                "https://via.placeholder.com/500x500/111111/ffffff?text=DEBAS+Image+1",
+                "https://via.placeholder.com/500x500/555555/ffffff?text=DEBAS+Image+2",
+                "https://via.placeholder.com/500x500/d4a373/ffffff?text=DEBAS+Image+3"
+            ],
+            sizes: ["M", "L", "XL", "XXL"],
+            colors: ["أسود", "أبيض", "بيج"]
+        };
+
+        let selectedSize = PRODUCT_CONFIG.sizes[0];
+        let selectedColor = PRODUCT_CONFIG.colors[0];
+
+        document.title = `${PRODUCT_CONFIG.storeName} - ${PRODUCT_CONFIG.title}`;
+        document.getElementById('footerStore').textContent = PRODUCT_CONFIG.storeName;
+        document.getElementById('productTitle').textContent = PRODUCT_CONFIG.title;
+        document.getElementById('productPrice').textContent = PRODUCT_CONFIG.price;
+        document.getElementById('productOldPrice').textContent = PRODUCT_CONFIG.oldPrice;
+        document.getElementById('productDesc').textContent = PRODUCT_CONFIG.description;
+
+        const mainImage = document.getElementById('mainImage');
+        const thumbsContainer = document.getElementById('thumbnails');
+        mainImage.src = PRODUCT_CONFIG.images[0];
+
+        PRODUCT_CONFIG.images.forEach((imgUrl, index) => {
+            const img = document.createElement('img');
+            img.src = imgUrl;
+            img.alt = `صورة المنتج ${index + 1}`;
+            img.className = 'thumb' + (index === 0 ? ' active' : '');
+            img.addEventListener('click', () => {
+                mainImage.src = imgUrl;
+                thumbsContainer.querySelectorAll('.thumb').forEach(thumb => thumb.classList.remove('active'));
+                img.classList.add('active');
+            });
+            thumbsContainer.appendChild(img);
+        });
+
+        function renderOptions(values, containerId, onSelect) {
+            const container = document.getElementById(containerId);
+            values.forEach((value, index) => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'option-btn' + (index === 0 ? ' active' : '');
+                button.textContent = value;
+                button.setAttribute('aria-pressed', index === 0 ? 'true' : 'false');
+                button.addEventListener('click', () => {
+                    onSelect(value);
+                    container.querySelectorAll('.option-btn').forEach(option => {
+                        option.classList.remove('active');
+                        option.setAttribute('aria-pressed', 'false');
+                    });
+                    button.classList.add('active');
+                    button.setAttribute('aria-pressed', 'true');
+                });
+                container.appendChild(button);
+            });
+        }
+
+        renderOptions(PRODUCT_CONFIG.sizes, 'sizesContainer', size => {
+            selectedSize = size;
+        });
+
+        renderOptions(PRODUCT_CONFIG.colors, 'colorsContainer', color => {
+            selectedColor = color;
+        });
+
+        function sendOrder(whatsAppNumber) {
+            const form = document.getElementById('orderForm');
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const address = document.getElementById('address').value.trim();
+
+            const message = `طلب جديد من متجر ${PRODUCT_CONFIG.storeName}:
+------------------
+المنتج: ${PRODUCT_CONFIG.title}
+السعر: ${PRODUCT_CONFIG.price}
+المقاس: ${selectedSize}
+اللون: ${selectedColor}
+------------------
+الاسم: ${name}
+الموبايل: ${phone}
+العنوان: ${address}`;
+
+            const url = `https://wa.me/${whatsAppNumber}?${new URLSearchParams({ text: message })}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+    </script>
+</body>
+</html>
